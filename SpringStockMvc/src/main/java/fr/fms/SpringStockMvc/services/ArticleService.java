@@ -77,6 +77,15 @@ public class ArticleService {
     }
 
     /**
+     * Fonction qui va retourner la liste des articles par mot clé, avec pagination
+     */
+    public Page<Article> searchArticles(String keyword, int page, int size){
+        System.out.println("On recherche les articles avec pour mot clé : "+keyword);
+
+        return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
+    }
+
+    /**
      * Fonction qui retourne la liste des articles pour la catégorie dont l'id est passé en paramètre
      */
     public List<Article> getListArticlesByCategory(long id_category){

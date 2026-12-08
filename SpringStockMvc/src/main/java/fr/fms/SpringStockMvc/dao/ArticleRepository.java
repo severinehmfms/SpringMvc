@@ -22,6 +22,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, PagingA
     public List<Article> findByBrandAndPrice(String brand, double price);
     public List<Article> findByBrandAndPriceGreaterThan(String brand, double price);
 
+
     @Query("select A from Article A where A.brand like %:x% and A.price > :y")
     public List<Article> searchArticles(@Param("x") String keyword, @Param("y")double price);
 
@@ -35,5 +36,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, PagingA
 
     // On crée une méthode spéciale pour gérer la pagination
     Page<Article> findAll(Pageable pageable);
+
+    Page<Article> findByNameContains(String keyword, Pageable pageable);
 
 }
