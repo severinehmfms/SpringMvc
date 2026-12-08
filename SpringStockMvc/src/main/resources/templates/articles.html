@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+                xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+                layout:decorate="~{layout}" >
+
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
     <title>Nos articles</title>
 </head>
 <body>
+<main layout:fragment="content">
 <div class="container mt-4">
     <div class="card border-primary">
         <div class="card-header bg-primary texte-white">
@@ -73,6 +75,7 @@
     </nav>
 
 </div>
+</main>
 
 </body>
 </html>
