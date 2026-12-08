@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -62,6 +63,28 @@ public class ArticleController {
         return "redirect:/index";
     }
 
+    /**
+     * Pour la création d'un article
+     * @param model
+     * @return
+     */
+    @GetMapping("/article")
+    public String article(Model model){
+
+        //On envoie au template l'article à créer
+        model.addAttribute("article", new Article());
+
+        return "article";
+    }
+
+    /**
+     * Action pour la création de l'article
+     */
+    @PostMapping("/save")
+    public String saveArticle(@ModelAttribute("article") Article article){
+        articleService.saveArticle(article);
+        return "redirect:/index";
+    }
 
 
 }

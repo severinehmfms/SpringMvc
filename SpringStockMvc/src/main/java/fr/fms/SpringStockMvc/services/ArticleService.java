@@ -101,6 +101,14 @@ public class ArticleService {
     }
 
     /**
+     * Fonction pour sauvegarder un article (create ou update du coup)
+     * @param article
+     */
+    public void saveArticle(Article article) {
+        articleRepository.save(article);
+    }
+
+    /**
      * Fonction pour la modification d'un article existant
      * @param id
      * @param name
