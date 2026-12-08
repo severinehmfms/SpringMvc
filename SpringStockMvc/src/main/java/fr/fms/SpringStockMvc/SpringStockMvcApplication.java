@@ -21,6 +21,7 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args){
+		/*
 		articleRepository.save(new Article(null, "Planche de surf", "Ripcurl", 850));
 		articleRepository.save(new Article(null, "Combinaison néoprène noire et rouge", "Ripcurl", 150));
 		articleRepository.save(new Article(null, "Combinaison néoprène noire et rose", "Roxy", 150));
@@ -28,6 +29,7 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 		articleRepository.save(new Article(null, "Bodyboard rose et noir", "Roxy", 90));
 		articleRepository.save(new Article(null, "Bodyboard noir et vert", "Ripcurl", 90));
 		articleRepository.save(new Article(null, "Planche de surf", "Roxy", 180));
+		*/
 		articleRepository.findAll().forEach(System.out::println);
 	}
 

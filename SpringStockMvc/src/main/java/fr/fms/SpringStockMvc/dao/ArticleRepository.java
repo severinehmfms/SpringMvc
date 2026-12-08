@@ -25,7 +25,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, PagingA
     @Query("select A from Article A where A.brand like %:x% and A.price > :y")
     public List<Article> searchArticles(@Param("x") String keyword, @Param("y")double price);
 
-    //public List<Article> findByCategory_Id(Long id);
+    public List<Article> findByCategory_Id(Long id);
 
     public List<Article> findByNameAndBrand(String name, String brand);
 
