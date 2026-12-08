@@ -1,8 +1,7 @@
 package fr.fms.SpringStockMvc.entities;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,7 +18,11 @@ public class Article {
     @Size(min = 1, max = 100, message = "Le nom doit contenir entre 1 et 100 caractères")
     private String name;
 
+    @NotBlank(message = "la marque est obligatoire")
     private String brand;
+
+    @NotNull(message = "Le prix est obligatoire")
+    @Positive(message = "Le prix doit être positif")
     private double price;
 
     @ManyToOne
