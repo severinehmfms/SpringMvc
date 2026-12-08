@@ -22,7 +22,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="article : ${listArticle}">
+                <tr th:each="article : ${listArticle.content}">
                     <td th:text="${article.id}"></td>
                     <td th:text="${article.name}"></td>
                     <td th:text="${article.brand}"></td>
@@ -32,6 +32,22 @@
             </table>
         </div>
     </div>
+
+    <nav th:if="${listArticle.totalPages > 0}">
+        <ul class="pagination">
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, listArticle.totalPages - 1)}"
+                th:classappend="${i == listArticle.number} ? 'active' : ''" >
+
+                <a class="page-link"
+                   th:href="@{/index(page=${i})}"
+                   th:text="${i + 1}">
+                </a>
+
+            </li>
+        </ul>
+    </nav>
+
 </div>
 
 </body>

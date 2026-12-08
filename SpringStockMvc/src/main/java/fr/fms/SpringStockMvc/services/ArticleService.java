@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static java.rmi.server.LogStream.log;
-
 @Service
 public class ArticleService {
 
@@ -65,14 +63,14 @@ public class ArticleService {
 
     /**
      * Fonction qui va retourner la liste des articles, en gérant la pagination
-     * @param numPage
-     * @param pageSize
+     * @param page
+     * @param size
      * @return Page<Article>
      */
-    public Page<Article> getAllArticlesWithPagination(int numPage, int pageSize) {
+    public Page<Article> getArticlesByPage(int page, int size) {
         Pageable pageable = PageRequest.of(
-                numPage,
-                pageSize,
+                page,
+                size,
                 Sort.by("id")
         );
         return articleRepository.findAll(pageable);
