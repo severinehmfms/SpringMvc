@@ -62,6 +62,14 @@ public class CategoryService {
         return category;
     }
 
+    /**
+     * Fonction pour enregistrer une catégorie (existante ou non)
+     * @param category
+     */
+    public void saveCategory(Category category){
+        categoryRepository.save(category);
+    }
+
 
     /**
      * Fonction pour la modification d'une catégorie

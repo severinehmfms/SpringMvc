@@ -1,7 +1,9 @@
 package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.entities.Category;
 import fr.fms.SpringStockMvc.services.ArticleService;
+import fr.fms.SpringStockMvc.services.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -19,9 +21,12 @@ import java.util.List;
 public class ArticleController {
 
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
-    public ArticleController(ArticleService articleService){
+    //On injecte les dépendances dont le controleur a besoin
+    public ArticleController(ArticleService articleService, CategoryService categoryService){
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
     /*
@@ -39,6 +44,9 @@ public class ArticleController {
                         @RequestParam(name="page", defaultValue="0")int page,
                         @RequestParam(name="keyword", defaultValue="")String keyword){
 
+        //On va récupérer la liste des catégories
+        List<Category> categories = categoryService.getAllCategories();
+
         //Page<Article> articles = articleService.getArticlesByPage(page, 5);
         Page<Article> articles = articleService.searchArticles(keyword, page, 5);
 
@@ -46,6 +54,8 @@ public class ArticleController {
         model.addAttribute("listArticle", articles);
         //On envoie au template le mot clé pour retourner sur la bonne page tout le temps
         model.addAttribute("keyword", keyword);
+        //On envoie au template la liste des catégories
+        model.addAttribute("categories", categories);
 
         return "articles";
     }
