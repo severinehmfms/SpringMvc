@@ -80,8 +80,6 @@ public class ArticleService {
      * Fonction qui va retourner la liste des articles par mot clé, avec pagination
      */
     public Page<Article> searchArticles(String keyword, int page, int size){
-        System.out.println("On recherche les articles avec pour mot clé : "+keyword);
-
         return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
     }
 
