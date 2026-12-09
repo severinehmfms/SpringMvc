@@ -186,10 +186,26 @@ public class ArticleController {
                               @RequestParam(name="page", defaultValue="0")int page,
                               @RequestParam(name="keyword", defaultValue="")String keyword,
                               @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice,
-                              RedirectAttributes redirectAttributes
+                              RedirectAttributes redirectAttributes,
+                              Model model //On remet le modèle pour en cas d'erreur pouvoir renvoyer des informations...
     ){
+
         //On vérifie si pas d'erreur dans le formulaire
         if (bindingResult.hasErrors()){
+
+
+            //ATTENTION Il faut renvoyer aussi la liste des catégories quand il y a une erreur
+            //On va récupérer la liste des catégories pour le choix de la catégorie
+            List<Category> categories = categoryService.getAllCategories();
+
+            //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+            model.addAttribute("listCategory", categories);
+
+            // Informations de pagination
+            model.addAttribute("page", page);
+            model.addAttribute("keyword", keyword);
+            model.addAttribute("categoryChoice", categoryChoice);
+
             System.out.println("On a au moins une erreur on retourne sur le formulaire");
             return "article";
         }
