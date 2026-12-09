@@ -193,8 +193,7 @@ public class ArticleController {
         //On vérifie si pas d'erreur dans le formulaire
         if (bindingResult.hasErrors()){
 
-
-            //ATTENTION Il faut renvoyer aussi la liste des catégories quand il y a une erreur
+            //ATTENTION Il faut renvoyer aussi la liste des catégories quand il y a une erreur sinon on perd la liste déroulante...
             //On va récupérer la liste des catégories pour le choix de la catégorie
             List<Category> categories = categoryService.getAllCategories();
 
