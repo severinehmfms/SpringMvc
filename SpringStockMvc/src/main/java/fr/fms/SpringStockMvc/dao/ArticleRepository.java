@@ -37,6 +37,10 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, PagingA
     // On crée une méthode spéciale pour gérer la pagination
     Page<Article> findAll(Pageable pageable);
 
+    //Méthode qui récupère la liste des articles, avec une recherche de mot clé pour le nom
     Page<Article> findByNameContains(String keyword, Pageable pageable);
+
+    //Méthode qui récupère la liste des articles, avec la recherche par mot clé ET la recherche par l'id de la catégorie
+    Page<Article> findByNameContainsAndCategory_Id(String keyword, Long id, Pageable pageable);
 
 }

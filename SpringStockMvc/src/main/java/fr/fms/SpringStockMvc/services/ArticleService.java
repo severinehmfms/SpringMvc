@@ -77,10 +77,14 @@ public class ArticleService {
     }
 
     /**
-     * Fonction qui va retourner la liste des articles par mot clé, avec pagination
+     * Fonction qui va retourner la liste des articles par mot clé ET par id de la catégorie, avec pagination
      */
-    public Page<Article> searchArticles(String keyword, int page, int size){
-        return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
+    public Page<Article> searchArticles(String keyword, int page, int size, int category){
+        if (category != 0){
+            return articleRepository.findByNameContainsAndCategory_Id(keyword, (long) category, PageRequest.of(page, size));
+        }else{
+            return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
+        }
     }
 
     /**

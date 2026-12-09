@@ -42,20 +42,27 @@ public class ArticleController {
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name="page", defaultValue="0")int page,
-                        @RequestParam(name="keyword", defaultValue="")String keyword){
+                        @RequestParam(name="keyword", defaultValue="")String keyword,
+                        @RequestParam(name="category", defaultValue="0")int category
+    ){
 
-        //On va récupérer la liste des catégories
+        //On va récupérer la liste des catégories pour le choix de la catégorie
         List<Category> categories = categoryService.getAllCategories();
 
+
         //Page<Article> articles = articleService.getArticlesByPage(page, 5);
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        //TODO Rajouter la recherche aussi sur la catégorie
+        Page<Article> articles = articleService.searchArticles(keyword, page, 5, category);
 
         //On envoie au template la liste des articles
         model.addAttribute("listArticle", articles);
         //On envoie au template le mot clé pour retourner sur la bonne page tout le temps
         model.addAttribute("keyword", keyword);
-        //On envoie au template la liste des catégories
-        model.addAttribute("categories", categories);
+
+        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        model.addAttribute("listCategory", categories);
+        model.addAttribute("categorySelect", category);
+
 
         return "articles";
     }

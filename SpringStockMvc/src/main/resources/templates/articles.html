@@ -10,6 +10,24 @@
 <main layout:fragment="content">
 <div class="container mt-4">
     <div class="card border-primary">
+
+        <nav>
+            <ul class="pagination">
+
+                <li class="page-item"
+                    th:each="category : ${listCategory}"
+                    th:classappend="${categorySelect != 0 and categorySelect == category.id} ? 'active' : ''"
+                >
+                    <a class="page-link"
+                       th:href="@{/index(page=${listArticle.number}, keyword=${keyword}, category=${category.id})}"
+                       th:text="${category.name}">
+                    </a>
+
+                </li>
+            </ul>
+        </nav>
+
+
         <div class="card-header bg-primary texte-white">
             Liste des articles
         </div>
@@ -37,6 +55,7 @@
                     <th>Nom</th>
                     <th>Marque</th>
                     <th>Prix</th>
+                    <th>Catégorie id</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -45,6 +64,11 @@
                     <td th:text="${article.name}"></td>
                     <td th:text="${article.brand}"></td>
                     <td th:text="${article.price}"></td>
+
+                    <td th:if="${article.category != null}"  th:text="${article.category.name}"></td>
+                    <td th:unless="${article.category != null}">Non renseignée!</td>
+
+                    </td>
                     <td>
                         <form th:action="@{/delete}" method="post">
                             <input type="hidden" name="id" th:value="${article.id}">
