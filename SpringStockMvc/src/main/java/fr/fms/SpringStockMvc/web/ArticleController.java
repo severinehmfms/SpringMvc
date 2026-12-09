@@ -49,9 +49,8 @@ public class ArticleController {
         //On va récupérer la liste des catégories pour le choix de la catégorie
         List<Category> categories = categoryService.getAllCategories();
 
-
         //Page<Article> articles = articleService.getArticlesByPage(page, 5);
-        //TODO Rajouter la recherche aussi sur la catégorie
+        //On récupère la liste des articles qui correspondent aux critères de recherche
         Page<Article> articles = articleService.searchArticles(keyword, page, 5, category);
 
         //On envoie au template la liste des articles
@@ -61,8 +60,7 @@ public class ArticleController {
 
         //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
         model.addAttribute("listCategory", categories);
-        model.addAttribute("categorySelect", category);
-
+        model.addAttribute("category", category);
 
         return "articles";
     }
@@ -72,12 +70,14 @@ public class ArticleController {
                                 @RequestParam("id") Long id,
                                 @RequestParam(name="page", defaultValue="0")int page,
                                 @RequestParam(name="keyword", defaultValue="")String keyword,
+                                @RequestParam(name="category", defaultValue="0")int category,
                                 RedirectAttributes redirectAttributes
                                 ){
         articleService.deleteArticle(id);
 
         redirectAttributes.addAttribute("page",page);
         redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("category", category);
 
         return "redirect:/index";
     }
