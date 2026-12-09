@@ -19,6 +19,7 @@ public class Category {
     private Long id;
     private String name;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "category")
     private Collection<Article> articles;   //Une catégorie est liée à plusieurs articles
 }
