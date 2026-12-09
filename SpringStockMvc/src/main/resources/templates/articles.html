@@ -92,7 +92,7 @@
                 th:classappend="${i == listArticle.number} ? 'active' : ''" >
 
                 <a class="page-link"
-                   th:href="@{/index(page=${i}, keyword=${keyword})}"
+                   th:href="@{/index(page=${i}, keyword=${keyword}, category=${category})}"
                    th:text="${i + 1}">
                 </a>
 
