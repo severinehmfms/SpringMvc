@@ -16,10 +16,10 @@
 
                 <li class="page-item"
                     th:each="cat : ${listCategory}"
-                    th:classappend="${category != 0 and category == cat.id} ? 'active' : ''"
+                    th:classappend="${categoryChoice != 0 and categoryChoice == cat.id} ? 'active' : ''"
                 >
                     <a class="page-link"
-                       th:href="@{/index(category=${cat.id})}"
+                       th:href="@{/index(categoryChoice=${cat.id})}"
                        th:text="${cat.name}">
                     </a>
 
@@ -41,7 +41,7 @@
                            name="keyword"
                            class="form-control"
                            th:value="${keyword}">
-                    <input type="hidden" name="category" th:value="${category}">
+                    <input type="hidden" name="categoryChoice" th:value="${categoryChoice}">
                     <button type="submit" class="btn btn-primary">
                         Rechercher
                     </button>
@@ -75,7 +75,7 @@
                             <input type="hidden" name="id" th:value="${article.id}">
                             <input type="hidden" name="page" th:value="${listArticle.number}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
-                            <input type="hidden" name="category" th:value="${category}">
+                            <input type="hidden" name="categoryChoice" th:value="${categoryChoice}">
                             <button type="submit" class="btn btn-danger"> Supprimer </button>
                         </form>
                     </td>
@@ -85,8 +85,8 @@
                             <input type="hidden" name="id" th:value="${article.id}">
                             <input type="hidden" name="page" th:value="${listArticle.number}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
-                            <input type="hidden" name="category" th:value="${category}">
-                            <button type="submit" class="btn btn-danger"> Editer </button>
+                            <input type="hidden" name="categoryChoice" th:value="${categoryChoice}">
+                            <button type="submit" class="btn btn-primary"> Editer </button>
                         </form>
                     </td>
 
@@ -103,7 +103,7 @@
                 th:classappend="${i == listArticle.number} ? 'active' : ''" >
 
                 <a class="page-link"
-                   th:href="@{/index(page=${i}, keyword=${keyword}, category=${category})}"
+                   th:href="@{/index(page=${i}, keyword=${keyword}, categoryChoice=${categoryChoice})}"
                    th:text="${i + 1}">
                 </a>
 

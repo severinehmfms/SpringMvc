@@ -44,7 +44,7 @@ public class ArticleController {
     public String index(Model model,
                         @RequestParam(name="page", defaultValue="0")int page,
                         @RequestParam(name="keyword", defaultValue="")String keyword,
-                        @RequestParam(name="category", defaultValue="0")int category
+                        @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice
     ){
 
         //On va récupérer la liste des catégories pour le choix de la catégorie
@@ -52,16 +52,16 @@ public class ArticleController {
 
         //Page<Article> articles = articleService.getArticlesByPage(page, 5);
         //On récupère la liste des articles qui correspondent aux critères de recherche
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5, category);
+        Page<Article> articles = articleService.searchArticles(keyword, page, 5, categoryChoice);
 
         //On envoie au template la liste des articles
         model.addAttribute("listArticle", articles);
         //On envoie au template le mot clé pour retourner sur la bonne page tout le temps
         model.addAttribute("keyword", keyword);
 
-        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        //On envoie au template la liste des catégories et la catégorie sélectionnée du formulaire pour l'activation
         model.addAttribute("listCategory", categories);
-        model.addAttribute("category", category);
+        model.addAttribute("categoryChoice", categoryChoice);
 
         return "articles";
     }
@@ -71,15 +71,19 @@ public class ArticleController {
                                 @RequestParam("id") Long id,
                                 @RequestParam(name="page", defaultValue="0")int page,
                                 @RequestParam(name="keyword", defaultValue="")String keyword,
-                                @RequestParam(name="category", defaultValue="0")int category,
+                                @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice,
                                 RedirectAttributes redirectAttributes
                                 ){
+
+        //On supprime l'article
         articleService.deleteArticle(id);
 
+        //On renvoie les informations de la page pour retourner sur la bonne page
         redirectAttributes.addAttribute("page",page);
         redirectAttributes.addAttribute("keyword", keyword);
-        redirectAttributes.addAttribute("category", category);
+        redirectAttributes.addAttribute("categoryChoice", categoryChoice);
 
+        //On retourne sur la page index
         return "redirect:/index";
     }
 
@@ -89,7 +93,12 @@ public class ArticleController {
      * @return
      */
     @GetMapping("/article")
-    public String article(Model model){
+    public String article(Model model,
+                          @RequestParam("id") Long id,
+                          @RequestParam(name="page", defaultValue="0")int page,
+                          @RequestParam(name="keyword", defaultValue="")String keyword,
+                          @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice
+                          ){
 
         //On va récupérer la liste des catégories pour le choix de la catégorie
         List<Category> categories = categoryService.getAllCategories();
@@ -99,7 +108,11 @@ public class ArticleController {
 
         //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
         model.addAttribute("listCategory", categories);
-        //model.addAttribute("category", category);
+
+        //On envoie les informations pour retourner sur la bonne page après
+        model.addAttribute("page", page);
+        model.addAttribute("categoryChoice", categoryChoice);
+        model.addAttribute("keyword", keyword);
 
         return "article";
     }
@@ -119,7 +132,7 @@ public class ArticleController {
             @RequestParam("id") Long id,
             @RequestParam(name="page", defaultValue="0")int page,
             @RequestParam(name="keyword", defaultValue="")String keyword,
-            @RequestParam(name="category", defaultValue="0")int category,
+            @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice,
             RedirectAttributes redirectAttributes
     ){
         //articleService.deleteArticle(id);
@@ -139,7 +152,11 @@ public class ArticleController {
 
         //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
         model.addAttribute("listCategory", categories);
-        //model.addAttribute("category", category);
+
+        //On envoie les informations pour retourner sur la bonne page après
+        model.addAttribute("page", page);
+        model.addAttribute("categoryChoice", categoryChoice);
+        model.addAttribute("keyword", keyword);
 
         return "article";
     }
@@ -153,6 +170,7 @@ public class ArticleController {
         return "redirect:/index";
     }*/
 
+    /*
     @PostMapping("/save")
     public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult){
         if (bindingResult.hasErrors()){
@@ -160,6 +178,31 @@ public class ArticleController {
             return "article";
         }
         articleService.saveArticle(article);
+        return "redirect:/index";
+    }*/
+
+    @PostMapping("/save")
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult,
+                              @RequestParam(name="page", defaultValue="0")int page,
+                              @RequestParam(name="keyword", defaultValue="")String keyword,
+                              @RequestParam(name="categoryChoice", defaultValue="0")int categoryChoice,
+                              RedirectAttributes redirectAttributes
+    ){
+        //On vérifie si pas d'erreur dans le formulaire
+        if (bindingResult.hasErrors()){
+            System.out.println("On a au moins une erreur on retourne sur le formulaire");
+            return "article";
+        }
+
+        //On enregistre l'article (création ou modification)
+        articleService.saveArticle(article);
+
+        //On renvoie les informations pour la page
+        redirectAttributes.addAttribute("page",page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("categoryChoice", categoryChoice);
+
+        //On redirige sur la page index
         return "redirect:/index";
     }
 
