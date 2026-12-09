@@ -79,6 +79,17 @@
                             <button type="submit" class="btn btn-danger"> Supprimer </button>
                         </form>
                     </td>
+
+                    <td>
+                        <form th:action="@{/article}" method="post">
+                            <input type="hidden" name="id" th:value="${article.id}">
+                            <input type="hidden" name="page" th:value="${listArticle.number}">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <input type="hidden" name="category" th:value="${category}">
+                            <button type="submit" class="btn btn-danger"> Editer </button>
+                        </form>
+                    </td>
+
                 </tr>
                 </tbody>
             </table>

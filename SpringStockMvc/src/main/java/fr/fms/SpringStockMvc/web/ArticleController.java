@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class ArticleController {
@@ -95,6 +96,46 @@ public class ArticleController {
 
         //On envoie au template l'article à créer
         model.addAttribute("article", new Article());
+
+        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        model.addAttribute("listCategory", categories);
+        //model.addAttribute("category", category);
+
+        return "article";
+    }
+
+    /**
+     * Pour la modification d'un article
+     * @param model
+     * @param id
+     * @param page
+     * @param keyword
+     * @param category
+     * @param redirectAttributes
+     * @return
+     */
+    @PostMapping("/article")
+    public String updateArticle(Model model,
+            @RequestParam("id") Long id,
+            @RequestParam(name="page", defaultValue="0")int page,
+            @RequestParam(name="keyword", defaultValue="")String keyword,
+            @RequestParam(name="category", defaultValue="0")int category,
+            RedirectAttributes redirectAttributes
+    ){
+        //articleService.deleteArticle(id);
+        Article article;
+        String error = "";
+        //On récupère l'article par son id
+        Optional<Article> articleOptional = articleService.getArticleById(id);
+        if (articleOptional.isPresent()){
+            article = articleOptional.get();
+
+            //On envoie au template l'article à créer
+            model.addAttribute("article", article);
+        }
+
+        //On va récupérer la liste des catégories pour le choix de la catégorie
+        List<Category> categories = categoryService.getAllCategories();
 
         //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
         model.addAttribute("listCategory", categories);
