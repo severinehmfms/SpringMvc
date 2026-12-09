@@ -90,8 +90,15 @@ public class ArticleController {
     @GetMapping("/article")
     public String article(Model model){
 
+        //On va récupérer la liste des catégories pour le choix de la catégorie
+        List<Category> categories = categoryService.getAllCategories();
+
         //On envoie au template l'article à créer
         model.addAttribute("article", new Article());
+
+        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        model.addAttribute("listCategory", categories);
+        //model.addAttribute("category", category);
 
         return "article";
     }

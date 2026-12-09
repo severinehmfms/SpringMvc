@@ -29,7 +29,7 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args){
-		Optional<Category> surf = categoryService.getCategoryById(1L);
+		/*Optional<Category> surf = categoryService.getCategoryById(1L);
 		if (surf.isPresent()){
 			articleRepository.save(new Article(null, "Planche de surf", "Ripcurl", 650, surf.get()));
 			articleRepository.save(new Article(null, "Planche de surf", "Roxy", 780, surf.get()));
@@ -60,6 +60,7 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 			articleRepository.save(new Article(null, "Combinaison néoprène rouge", "Ripcurl", 150, combilongue.get()));
 			articleRepository.save(new Article(null, "Combinaison néoprène noire", "Roxy", 150, combilongue.get()));
 		}
+		*/
 
 		articleRepository.findAll().forEach(System.out::println);
 

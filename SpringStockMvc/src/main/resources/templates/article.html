@@ -38,6 +38,22 @@
                 <div class="invalid-feedback" th:errors="*{price}"></div>
             </div>
 
+            <div class="mb-3">
+                <label for="category" class="form-label">
+                    Catégorie
+                </label>
+                <select th:field="*{category}" class="form-select" th:errorclass="is-invalid">
+                    <option value="">-- Choisir une catégorie --</option>
+
+                    <option th:each="cat : ${listCategory}"
+                            th:value="${cat.id}"
+                            th:text="${cat.name}">
+                    </option>
+                </select>
+
+                <div class="invalid-feedback" th:errors="*{price}"></div>
+            </div>
+
             <button type="submit" class="btn btn-primary">
                 Enregistrer
             </button>
