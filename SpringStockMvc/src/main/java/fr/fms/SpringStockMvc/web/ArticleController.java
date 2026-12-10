@@ -173,19 +173,6 @@ public class ArticleController {
         return "redirect:/index";
     }*/
 
-    @PostMapping("/addToCart")
-    public String addToCart(Model model,
-                            @RequestParam(name="id", defaultValue="0")Long id){
-        //TODO pour l'instant j'ai mis en dur la quantité
-        int quantity = 10;
-
-        //TODO pour l'instant j'ai mis 1 comme id du panier
-        cartService.addArticleToCart(id,1L, quantity);
-        //On redirige sur la page cart (controleur CartController)
-        return "redirect:/cart";
-    }
-
-
     /*
     @PostMapping("/save")
     public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult){
@@ -237,5 +224,25 @@ public class ArticleController {
         return "redirect:/index";
     }
 
+    /**
+     * Méthode pour l'ajout d'un article au panier
+     * @param model
+     * @param id
+     * @param quantity
+     * @return
+     */
+    @PostMapping("/addToCart")
+    public String addToCart(Model model,
+                            @RequestParam(name="id", defaultValue="0")Long id,
+                            @RequestParam(name="qty", defaultValue="0")int quantity
+    ){
+        //j'ai mis en dur la quantité
+        //int quantity = 10;
+
+        //TODO pour l'instant j'ai mis 1 comme id du panier
+        cartService.addArticleToCart(id,1L, quantity);
+        //On redirige sur la page cart (controleur CartController)
+        return "redirect:/cart";
+    }
 
 }

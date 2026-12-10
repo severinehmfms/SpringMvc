@@ -1,6 +1,7 @@
 package fr.fms.SpringStockMvc.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 
 @Entity
@@ -24,6 +25,7 @@ public class CartItem {
     private Article article;    //plusieurs cartitems sont liés à un seul article
 
     //Quantité de l'article
+    @Positive(message = "La quantité doit être positive")
     private int quantity;
 
 
