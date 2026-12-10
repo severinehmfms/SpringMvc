@@ -5,7 +5,6 @@ import fr.fms.SpringStockMvc.dao.CartRepository;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Cart;
 import fr.fms.SpringStockMvc.entities.CartItem;
-import fr.fms.SpringStockMvc.entities.Category;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -24,10 +23,11 @@ public class CartService<CartItemService> {
     }
 
     /**
-     * Fonction qui retourne le panier
+     * Fonction qui retourne le panier courant (TODO On modifiera quand on cherchera le panier d'un utilisateur précis)
      * @return
      */
-    public Cart getCart(){
+    public Cart getCurrentCart(){
+        //TODO pour l'instant on met en dur on récupère le panier id numéro 1
         Optional<Cart> cart = getCartById(1L);
         if (cart!=null && cart.isPresent()) {
             return cart.get();

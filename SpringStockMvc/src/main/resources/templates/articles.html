@@ -91,13 +91,12 @@
                     </td>
 
                     <td>
-                        <form th:action="@{/addToCart}" method="post">
+                        <form th:action="@{/addToCart}" method="post" class="d-flex gap-2">
                             <input type="hidden" name="id" th:value="${article.id}">
                             <input type="number" name="qty" class="form-control text-center" value="1" min="1">
-                            <button type="submit" class="btn btn-primary"> Ajouter au panier </button>
+                            <button type="submit" class="btn btn-primary text-nowrap"> Ajouter au panier </button>
                         </form>
                     </td>
-
                 </tr>
                 </tbody>
             </table>
