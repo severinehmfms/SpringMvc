@@ -15,6 +15,10 @@ public class CartItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    //Panier
+    @ManyToOne
+    private Cart cart;      //plusieurs cartitems sont liés à une seule cart
+
     //Article
     @ManyToOne
     private Article article;    //plusieurs cartitems sont liés à un seul article
@@ -22,7 +26,6 @@ public class CartItem {
     //Quantité de l'article
     private int quantity;
 
-    @ManyToOne
-    private Cart cart;      //plusieurs cartitems sont liés à une seule cart
+
 
 }

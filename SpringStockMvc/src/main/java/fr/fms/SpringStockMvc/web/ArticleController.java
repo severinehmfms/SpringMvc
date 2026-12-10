@@ -3,6 +3,7 @@ package fr.fms.SpringStockMvc.web;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Category;
 import fr.fms.SpringStockMvc.services.ArticleService;
+import fr.fms.SpringStockMvc.services.CartService;
 import fr.fms.SpringStockMvc.services.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -23,11 +24,13 @@ public class ArticleController {
 
     private final ArticleService articleService;
     private final CategoryService categoryService;
+    private final CartService cartService;
 
     //On injecte les dépendances dont le controleur a besoin
-    public ArticleController(ArticleService articleService, CategoryService categoryService){
+    public ArticleController(ArticleService articleService, CategoryService categoryService, CartService cartService){
         this.articleService = articleService;
         this.categoryService = categoryService;
+        this.cartService = cartService;
     }
 
     /*
@@ -169,6 +172,19 @@ public class ArticleController {
         articleService.saveArticle(article);
         return "redirect:/index";
     }*/
+
+    @PostMapping("/addToCart")
+    public String addToCart(Model model,
+                            @RequestParam(name="id", defaultValue="0")Long id){
+        //TODO pour l'instant j'ai mis en dur la quantité
+        int quantity = 10;
+
+        //TODO pour l'instant j'ai mis 1 comme id du panier
+        cartService.addArticleToCart(id,1L, quantity);
+        //On redirige sur la page cart (controleur CartController)
+        return "redirect:/cart";
+    }
+
 
     /*
     @PostMapping("/save")
